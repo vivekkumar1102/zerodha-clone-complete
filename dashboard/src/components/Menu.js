@@ -19,7 +19,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="logo.png" alt="Zerodha" style={{ width: "50px" }} />
+      <a href={process.env.REACT_APP_LANDING_URL || "https://zerodha-frontend-nine-kappa.vercel.app/"} aria-label="Back to landing page"><img src="/logo.png" alt="Zerodha" style={{ width: "50px" }} /></a>
       <div className="menus">
         <ul>
           <li>
@@ -69,7 +69,7 @@ const Menu = () => {
           <li>
             <Link
               style={{ textDecoration: "none" }}
-              to="funds"
+              to="/funds"
               onClick={() => handleMenuClick(4)}
             >
               <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>

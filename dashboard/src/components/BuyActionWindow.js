@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 
 import axios from "axios";
+import { saveDemoOrder } from "../data/demoOrders";
 
 import GeneralContext from "./GeneralContext";
 
@@ -14,15 +15,21 @@ const BuyActionWindow = ({ uid }) => {
 
   const handleBuyClick = async () => {
     try {
-      await axios.post("http://localhost:3002/newOrder", {
+      const order = {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,
         mode: "BUY",
-      });
+      };
+      const apiUrl = process.env.REACT_APP_API_URL;
+      if (apiUrl) {
+        await axios.post(`${apiUrl}/newOrder`, order);
+      } else {
+        saveDemoOrder(order);
+      }
       generalContext.closeBuyWindow();
     } catch {
-      setError("Could not place order. Start the backend and try again.");
+      setError("Could not save the order. Please try again.");
     }
   };
 
