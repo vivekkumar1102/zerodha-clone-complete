@@ -25,7 +25,7 @@ function Navbar() {
             <form className="d-flex" role="search">
             <ul className="navbar-nav  mb-lg-0">
               <li className="nav-item">
-                <a className="nav-link active" href={process.env.REACT_APP_DASHBOARD_URL || "https://zerodha-dashboard.vercel.app/"}>Dashboard Demo</a>
+                <a className="nav-link active" href={process.env.REACT_APP_DASHBOARD_URL || "https://zerodha-dashboard-lime.vercel.app/"}>Dashboard Demo</a>
               </li>
               <li className="nav-item">
                 <Link className="nav-link active" aria-current="page" to="signup">
